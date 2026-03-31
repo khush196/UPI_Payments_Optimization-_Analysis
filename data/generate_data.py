@@ -27,8 +27,8 @@ merchant_cats = [
     'Utility', 'P2P', 'Entertainment', 'Healthcare'
 ]
 
-# indian states (weighted by population for realistic distribution)
-states = {
+# indian states (weighted by population, normalized)
+_states_raw = {
     'Maharashtra': 0.10, 'Uttar Pradesh': 0.12, 'Karnataka': 0.08,
     'Tamil Nadu': 0.07, 'Gujarat': 0.08, 'West Bengal': 0.08,
     'Rajasthan': 0.06, 'Bihar': 0.07, 'Madhya Pradesh': 0.06,
@@ -38,6 +38,8 @@ states = {
     'Odisha': 0.01, 'Himachal Pradesh': 0.01, 'Uttarakhand': 0.01,
     'Tripura': 0.005, 'Meghalaya': 0.005
 }
+_total = sum(_states_raw.values())
+states = {k: v/_total for k, v in _states_raw.items()}
 
 print("> starting UPI transaction data generation...")
 print(f"target: {num_transactions:,} transactions")
