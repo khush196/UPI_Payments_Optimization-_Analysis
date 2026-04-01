@@ -99,11 +99,11 @@ python data/generate_data.py
 ### Step 3: Setup PostgreSQL (Optional, but recommended)
 
 ```bash
-# create database
-createdb upi_payments
+# create database (specify user explicitly)
+createdb -U postgres upi_payments
 
 # load schema
-psql -U postgres -d upi_payments -f sql/schema.sql
+psql -U postgres -W -d upi_payments -f sql/schema.sql
 
 # load data
 # set environment variables first:

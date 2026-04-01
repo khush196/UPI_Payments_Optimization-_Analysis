@@ -6,7 +6,7 @@ tqdm for progress bar
 
 import pandas as pd
 import sys
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from tqdm import tqdm
 import os
 
@@ -44,6 +44,15 @@ table_name = 'upi_transactions'
 
 print(f"\n[INFO] inserting {len(df):,} transactions into '{table_name}'...")
 print(f"   chunk size: {chunksize:,} rows\n")
+
+# drop dependent views before replacing table
+try:
+    with engine.connect() as conn:
+        conn.execute(text("DROP VIEW IF EXISTS bank_psr CASCADE"))
+        conn.execute(text("DROP VIEW IF EXISTS hourly_failure_rates CASCADE"))
+        conn.commit()
+except Exception as e:
+    print(f"[WARNING] could not drop views: {e}")
 
 # progress tracking
 total_rows = 0

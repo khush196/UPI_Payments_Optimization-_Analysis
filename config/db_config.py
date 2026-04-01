@@ -12,7 +12,7 @@ DB_HOST = os.getenv('DB_HOST', 'localhost')
 DB_PORT = int(os.getenv('DB_PORT', '5432'))
 DB_NAME = os.getenv('DB_NAME', 'upi_payments')
 DB_USER = os.getenv('DB_USER', 'postgres')
-DB_PASSWORD = os.getenv('DB_PASSWORD', 'password')
+DB_PASSWORD = os.getenv('DB_PASSWORD', 'Khush@1916')
 
 # SQLAlchemy connection string
 # format: postgresql://user:password@host:port/database
